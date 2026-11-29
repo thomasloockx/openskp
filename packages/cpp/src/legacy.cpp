@@ -1952,6 +1952,7 @@ void fill(GeometryBuilder& b,
       if (!te.point && v->annotation_text)
         te.point = attached_text_point(*v->annotation_text, ar);
       if (v->layer) te.layer = std::to_string(v->layer);
+      if (v->mat) te.material_id = v->mat;
       te.text = v->text;
       te.persistent_id = v->native_pid;
       te.hidden = v->hidden != 0;
@@ -1967,6 +1968,7 @@ void fill(GeometryBuilder& b,
       resolve(dim.a, v->dimension->connect1);
       resolve(dim.b, v->dimension->connect2);
       if (v->layer) dim.layer = std::to_string(v->layer);
+      if (v->mat) dim.material_id = v->mat;
       dim.text = v->text;
       dim.persistent_id = v->native_pid;
       dim.hidden = v->hidden != 0;
