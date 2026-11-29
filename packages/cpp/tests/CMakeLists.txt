@@ -42,6 +42,7 @@ add_executable(
   legacy_v6_attribute_trailer_test.cpp
   lowlevel_test.cpp
   meta_units_test.cpp
+  units_options_test.cpp
   obj_export_test.cpp
   obj_material_names_test.cpp
   observability_test.cpp
