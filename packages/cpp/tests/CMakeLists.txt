@@ -51,6 +51,7 @@ add_executable(
   ply_export_test.cpp
   scene_test.cpp
   stl_export_test.cpp
+  text_label_leaders_test.cpp
   texture_test.cpp
   triangulator_test.cpp
   vff_layer_hidden_test.cpp

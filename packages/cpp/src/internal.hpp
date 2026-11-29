@@ -309,9 +309,22 @@ struct LegacyDimension {
   std::optional<std::uint64_t> connect2;
 };
 
+// A reference a classic annotation keeps to an entity: `walker` when `slot` is
+// already the walker's (an object the annotation wrote in full), else a FILE
+// store-map index, which can point forward and is translated through the burn
+// bands once the whole archive is read.
+struct LegacyEntityRef {
+  std::uint64_t slot{};
+  bool walker{};
+};
+
+// A classic text label. One attached to a vertex stores no point: `vertex` is
+// the vertex and `path` the instances it is reached through, outermost first
+// (empty when the vertex is in the label's own entity list).
 struct LegacyText {
   TextEntity geometry;
-  std::optional<std::uint64_t> vertex;
+  std::optional<LegacyEntityRef> vertex;
+  std::vector<LegacyEntityRef> path;
 };
 
 struct V {
